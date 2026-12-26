@@ -121,7 +121,7 @@ def cargo_registry_rs_files():
         # Auto-generated FFI/binding crates dominate by byte count (windows-sys,
         # linux-raw-sys, aws-lc-sys, web-sys, ...) and are ~38% of the local
         # registry. Training on them teaches struct-field and const-table
-        # patterns, not how to write Rust — the 34.6M model emitted
+        # patterns, not how to write Rust - the 34.6M model emitted
         # `struct CUpti_ActivityKernel13 { pub kind: ..., pub kind: ... }`
         # straight from these. Skip them.
         GENERATED_PREFIXES = (
@@ -213,7 +213,7 @@ def main() -> None:
                 continue
             kept_files += 1
             # Skip generated code and vendored/third-party dumps embedded in
-            # crates — those are large and unrepresentative of idiomatic source.
+            # crates - those are large and unrepresentative of idiomatic source.
             first = text[:500]
             if "automatically generated" in first or "DO NOT EDIT" in first:
                 continue
